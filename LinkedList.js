@@ -1,4 +1,10 @@
-import { Node } from "./Node.js";
+export class Node {
+  constructor(value = null, nextNode = null) {
+    this.value = value;
+    this.nextNode = nextNode;
+  }
+}
+
 export class LinkedList {
   #head = null;
   append(value) {
@@ -19,8 +25,7 @@ export class LinkedList {
     return count;
   }
   head() {
-    if (this.#head !== null) return this.#head;
-    return null;
+    return this.#head;
   }
   tail() {
     if (this.#head === null) return null;
