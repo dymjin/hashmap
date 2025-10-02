@@ -1,4 +1,4 @@
-export class Node {
+class Node {
   constructor(value = null, nextNode = null) {
     this.value = value;
     this.nextNode = nextNode;
@@ -6,17 +6,19 @@ export class Node {
 }
 
 export class LinkedList {
-  #head = null;
+  constructor() {
+    this.head = null;
+  }
   append(value) {
-    if (this.#head === null) this.prepend(value);
+    if (this.head === null) this.prepend(value);
     else this.tail().nextNode = new Node(value, null);
   }
   prepend(value) {
-    this.#head = new Node(value, this.#head);
+    this.head = new Node(value, this.head);
   }
   size() {
-    if (this.#head === null) return 0;
-    let temp = this.#head;
+    if (this.head === null) return 0;
+    let temp = this.head;
     let count = 0;
     while (temp) {
       temp = temp.nextNode;
@@ -24,18 +26,18 @@ export class LinkedList {
     }
     return count;
   }
-  head() {
-    return this.#head;
+  getHead() {
+    return this.head;
   }
   tail() {
-    if (this.#head === null) return null;
-    let temp = this.#head;
+    if (this.head === null) return null;
+    let temp = this.head;
     while (temp.nextNode !== null) temp = temp.nextNode;
     return temp;
   }
   at(index) {
-    if (this.#head === null) return null;
-    let temp = this.#head;
+    if (this.head === null) return null;
+    let temp = this.head;
     let counter = 0;
     while (temp !== null) {
       if (counter === index) return temp;
@@ -44,8 +46,8 @@ export class LinkedList {
     }
   }
   pop() {
-    if (this.#head === null) return null;
-    let temp = this.#head;
+    if (this.head === null) return null;
+    let temp = this.head;
     let prev = null,
       cur = temp;
     while (temp.nextNode !== null) {
@@ -56,8 +58,8 @@ export class LinkedList {
     prev.nextNode = null;
   }
   contains(value) {
-    if (this.#head === null) return false;
-    let temp = this.#head;
+    if (this.head === null) return false;
+    let temp = this.head;
     while (temp !== null) {
       if (temp.value === value) return true;
       temp = temp.nextNode;
@@ -65,8 +67,8 @@ export class LinkedList {
     return false;
   }
   find(value) {
-    if (this.#head === null) return null;
-    let temp = this.#head;
+    if (this.head === null) return null;
+    let temp = this.head;
     let counter = 0;
     while (temp !== null) {
       if (temp.value === value) return counter;
@@ -76,8 +78,8 @@ export class LinkedList {
     return null;
   }
   toString() {
-    if (this.#head === null) return null;
-    let temp = this.#head,
+    if (this.head === null) return null;
+    let temp = this.head,
       str = "";
     while (temp) {
       str += `( ${temp.value} )`;
@@ -88,8 +90,8 @@ export class LinkedList {
     return str;
   }
   insertAt(value, index) {
-    if (this.#head === null) return null;
-    let temp = this.#head;
+    if (this.head === null) return null;
+    let temp = this.head;
     let prev = null,
       cur = temp,
       counter = 0;
@@ -104,14 +106,14 @@ export class LinkedList {
     }
   }
   removeAt(index) {
-    if (this.#head === null) return null;
-    let temp = this.#head;
+    if (this.head === null) return null;
+    let temp = this.head;
     let prev = null,
       cur = temp,
       counter = 0;
     while (temp !== null) {
       if (counter === index && prev === null) {
-        this.#head = cur.nextNode;
+        this.head = cur.nextNode;
         break;
       }
       if (counter === index) {
