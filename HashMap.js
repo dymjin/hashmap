@@ -7,6 +7,10 @@ export class HashMap {
     }
     this.capacity = capacity;
     this.loadFactor = loadFactor;
+    this.buckets = [];
+    for (let i = 0; i < capacity; i++) {
+      this.buckets.push(new LinkedList());
+    }
   }
   #map = [];
   hash(key) {
