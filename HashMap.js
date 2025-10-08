@@ -1,16 +1,14 @@
 import { LinkedList } from "./LinkedList.js";
 const MAX_CAPACITY = 1024;
 export class HashMap {
+  #buckets;
   constructor(capacity = 16, loadFactor = 0.75) {
     if (capacity > MAX_CAPACITY) {
       throw new Error(`Capacity cannot exceed ${MAX_CAPACITY}`);
     }
     this.capacity = capacity;
     this.loadFactor = loadFactor;
-    this.buckets = [];
-    for (let i = 0; i < capacity; i++) {
-      this.buckets.push(new LinkedList());
-    }
+    this.#buckets = Array(capacity);
   }
   hash(key) {
     let hashCode = 0;
@@ -22,12 +20,14 @@ export class HashMap {
   }
   set(key, value) {
     const hashCode = this.hash(key);
-    const bucket = this.buckets[hashCode];
-    const bucketNodeValue = bucket?.head?.value;
-    if (bucketNodeValue && bucketNodeValue?.key === key) {
-      bucketNodeValue.value = value;
+    const bucket = this.#buckets[hashCode];
+    if (bucket) {
+      const bucketNode = new LinkedList();
+      bucketNode.append(bucket);
+      bucketNode.append({ key, value });
+      this.#buckets[hashCode] = bucketNode;
       return;
     }
-    bucket.append({ key, value });
+    this.#buckets[hashCode] = { key, value };
   }
 }
