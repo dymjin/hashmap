@@ -66,7 +66,7 @@ export class HashMap {
       bucket.removeAt(bucket.find(key));
     }
     if (!bucket) return false;
-    this.#buckets[hashCode] = [];
+    this.#buckets[hashCode] = undefined;
   }
   length() {
     let counter = 0;
@@ -80,5 +80,9 @@ export class HashMap {
       }
     }
     return counter;
+  }
+  clear() {
+    this.capacity = 16;
+    this.#buckets = Array(this.capacity);
   }
 }
