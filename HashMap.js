@@ -68,4 +68,17 @@ export class HashMap {
     if (!bucket) return false;
     this.#buckets[hashCode] = [];
   }
+  length() {
+    let counter = 0;
+    for (let bucket of this.#buckets) {
+      console.log(bucket);
+      if (bucket?.size) {
+        counter += bucket.size();
+      }
+      if (bucket?.key) {
+        counter++;
+      }
+    }
+    return counter;
+  }
 }
