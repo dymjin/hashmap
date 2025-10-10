@@ -5,9 +5,11 @@ class Bucket extends LinkedList {
   }
   find(key) {
     let curr = this.head;
+    let counter = 0;
     while (curr !== null) {
-      if (curr.value.key === key) return curr.value.value;
+      if (curr.value.key === key) return counter;
       curr = curr.nextNode;
+      counter++;
     }
     return null;
   }
@@ -47,7 +49,8 @@ export class HashMap {
     const hashCode = this.hash(key);
     const bucket = this.#buckets[hashCode];
     if (bucket?.size) {
-      return bucket.find(key);
+      const bucketNode = bucket.at(bucket.find(key));
+      return bucketNode?.value ? bucketNode?.value.value : null;
     }
     return bucket.value;
   }
