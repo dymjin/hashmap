@@ -35,7 +35,7 @@ export class HashMap {
     const hashCode = this.hash(key);
     const bucket = this.#buckets[hashCode];
     if (bucket) {
-      const bucketNode = new LinkedList();
+      const bucketNode = new Bucket();
       bucketNode.append(bucket);
       bucketNode.append({ key, value });
       this.#buckets[hashCode] = bucketNode;
@@ -50,5 +50,10 @@ export class HashMap {
       return bucket.find(key);
     }
     return bucket.value;
+  }
+  has(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.#buckets[hashCode];
+    return !!bucket;
   }
 }
