@@ -98,4 +98,18 @@ export class HashMap {
     }
     return keys;
   }
+  values() {
+    let values = [];
+    for (let bucket of this.#buckets) {
+      if (bucket?.size) {
+        for (let i = 0; i < bucket.size(); i++) {
+          values.push(bucket.at(i).value.value);
+        }
+      }
+      if (bucket?.key) {
+        values.push(bucket.value);
+      }
+    }
+    return values;
+  }
 }
