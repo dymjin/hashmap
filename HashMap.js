@@ -1,4 +1,17 @@
 import { LinkedList } from "./LinkedList.js";
+class Bucket extends LinkedList {
+  constructor(head) {
+    super(head);
+  }
+  find(key) {
+    let curr = this.head;
+    while (curr !== null) {
+      if (curr.value.key === key) return curr.value.value;
+      curr = curr.nextNode;
+    }
+    return null;
+  }
+}
 const MAX_CAPACITY = 1024;
 export class HashMap {
   #buckets;
