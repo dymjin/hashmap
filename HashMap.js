@@ -59,4 +59,13 @@ export class HashMap {
     const bucket = this.#buckets[hashCode];
     return !!bucket;
   }
+  remove(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.#buckets[hashCode];
+    if (bucket?.size) {
+      bucket.removeAt(bucket.find(key));
+    }
+    if (!bucket) return false;
+    this.#buckets[hashCode] = [];
+  }
 }
