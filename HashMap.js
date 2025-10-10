@@ -71,7 +71,6 @@ export class HashMap {
   length() {
     let counter = 0;
     for (let bucket of this.#buckets) {
-      console.log(bucket);
       if (bucket?.size) {
         counter += bucket.size();
       }
@@ -84,5 +83,19 @@ export class HashMap {
   clear() {
     this.capacity = 16;
     this.#buckets = Array(this.capacity);
+  }
+  keys() {
+    let keys = [];
+    for (let bucket of this.#buckets) {
+      if (bucket?.size) {
+        for (let i = 0; i < bucket.size(); i++) {
+          keys.push(bucket.at(i).value.key);
+        }
+      }
+      if (bucket?.key) {
+        keys.push(bucket.key);
+      }
+    }
+    return keys;
   }
 }
