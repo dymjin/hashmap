@@ -112,4 +112,19 @@ export class HashMap {
     }
     return values;
   }
+  entries() {
+    let entries = [];
+    for (let bucket of this.#buckets) {
+      if (bucket?.size) {
+        for (let i = 0; i < bucket.size(); i++) {
+          const bucketNode = bucket.at(i);
+          entries.push([bucketNode.value.key, bucketNode.value.value]);
+        }
+      }
+      if (bucket?.key) {
+        entries.push([bucket.key, bucket.value]);
+      }
+    }
+    return entries;
+  }
 }
