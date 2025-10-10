@@ -37,11 +37,11 @@ export class LinkedList {
   }
   at(index) {
     if (this.head === null) return null;
-    let temp = this.head;
+    let curr = this.head;
     let counter = 0;
-    while (temp !== null) {
-      if (counter === index) return temp;
-      temp = temp.nextNode;
+    while (curr !== null) {
+      if (counter === index) return curr;
+      curr = curr.nextNode;
       counter++;
     }
   }
