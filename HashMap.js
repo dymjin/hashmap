@@ -43,4 +43,12 @@ export class HashMap {
     }
     this.#buckets[hashCode] = { key, value };
   }
+  get(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.#buckets[hashCode];
+    if (bucket?.size) {
+      return bucket.find(key);
+    }
+    return bucket.value;
+  }
 }
