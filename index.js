@@ -1,0 +1,26 @@
+import { HashMap } from "./HashMap.js";
+const hashMap = new HashMap(16, 0.75);
+
+hashMap.set("apple", "red");
+hashMap.set("banana", "yellow");
+hashMap.set("carrot", "orange");
+hashMap.set("dog", "brown");
+hashMap.set("elephant", "gray");
+hashMap.set("frog", "green");
+hashMap.set("grape", "purple");
+hashMap.set("hat", "black");
+hashMap.set("ice cream", "white");
+hashMap.set("jacket", "blue");
+hashMap.set("kite", "pink");
+hashMap.set("lion", "golden");
+hashMap.set('moon', 'silver');
+hashMap.set('goonad', 'pilver');
+hashMap.set('sasgoonad', 'fdgads');
+// console.log(hashMap.get("Sita"));
+// console.log(hashMap.has("Rama"));
+// console.log(hashMap.remove('Sitas'));
+// hashMap.clear();
+// console.log(hashMap.length());
+// console.log(hashMap.keys());
+// console.log(hashMap.values());
+// console.log(hashMap.entries());
