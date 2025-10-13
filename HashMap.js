@@ -17,6 +17,7 @@ class Bucket extends LinkedList {
 const MAX_CAPACITY = 1024;
 export class HashMap {
   #buckets;
+  #bucketCount = 0;
   constructor(capacity = 16, loadFactor = 0.75) {
     if (capacity > MAX_CAPACITY) {
       throw new Error(`Capacity cannot exceed ${MAX_CAPACITY}`);
@@ -34,6 +35,11 @@ export class HashMap {
     return hashCode;
   }
   set(key, value) {
+    // load factor check
+    if (this.#bucketCount === Math.floor(this.capacity * this.loadFactor)) {
+      this.#buckets.push(...Array(this.capacity));
+    }
+    this.#bucketCount++;
     const hashCode = this.hash(key);
     const bucket = this.#buckets[hashCode];
     if (bucket) {
